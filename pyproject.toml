@@ -41,18 +41,13 @@ dev = [
     "websockets==12.0",
     "requests==2.33.0",
     "mypy==1.11.0",
-    "types-requests==2.31.0.10",
-    "types-urllib3==1.26.25.14",
+    "bitfinex-api-py[typing]",
     "isort==5.13.2",
     "black==26.10.1",
     "flake8==7.0.0",
     "flake8-bugbear==24.2.6",
     "pre-commit==3.5.0",
 ]
-
-[tool.uv]
-# The dev group preserves the old CI stubs; the published extra uses newer stubs.
-conflicts = [[{ group = "dev" }, { extra = "typing" }]]
 
 [tool.uv.build-backend]
 module-name = "bfxapi"
