@@ -18,9 +18,6 @@ setup(
         "Intended Audience :: Developers",
         "Topic :: Software Development :: Build Tools",
         "License :: OSI Approved :: Apache Software License",
-        "Programming Language :: Python :: 3.8",
-        "Programming Language :: Python :: 3.9",
-        "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
@@ -52,6 +49,6 @@ setup(
             "types-requests~=2.32.0.20241016",
         ]
     },
-    python_requires=">=3.8",
+    python_requires=">=3.11",
     package_data={"bfxapi": ["py.typed"]},
 )
