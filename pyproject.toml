@@ -1,2 +1,62 @@
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "bitfinex-api-py"
+version = "4.0.0"
+description = "Official Bitfinex Python API"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Bitfinex", email = "support@bitfinex.com" }]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["bitfinex", "api", "trading"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Build Tools",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "pyee~=11.1.0",
+    "websockets~=12.0",
+    "requests~=2.32.3",
+]
+
+[project.optional-dependencies]
+typing = ["types-requests~=2.32.0.20241016"]
+
+[project.urls]
+Homepage = "https://github.com/bitfinexcom/bitfinex-api-py"
+"Bug Reports" = "https://github.com/bitfinexcom/bitfinex-api-py/issues"
+Source = "https://github.com/bitfinexcom/bitfinex-api-py"
+
+[dependency-groups]
+dev = [
+    "pyee==11.1.0",
+    "websockets==12.0",
+    "requests==2.32.3",
+    "mypy==1.11.0",
+    "types-requests==2.31.0.10",
+    "types-urllib3==1.26.25.14",
+    "isort==5.13.2",
+    "black==24.2.0",
+    "flake8==7.0.0",
+    "flake8-bugbear==24.2.6",
+    "pre-commit==3.5.0",
+]
+
+[tool.uv]
+# The dev group preserves the old CI stubs; the published extra uses newer stubs.
+conflicts = [[{ group = "dev" }, { extra = "typing" }]]
+
+[tool.uv.build-backend]
+module-name = "bfxapi"
+module-root = ""
+
 [tool.black]
 target-version = ["py311", "py312"]

@@ -326,15 +326,12 @@ git clone https://github.com/bitfinexcom/bitfinex-api-py.git
 
 ### Installing the dependencies
 
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run:
+
 ```console
-python3 -m pip install -r dev-requirements.txt
+cd bitfinex-api-py
+uv sync --locked
 ```
-
-Make sure to install `dev-requirements.txt` (and not `requirements.txt`!). \
-`dev-requirements.txt` will install all dependencies in `requirements.txt` plus any development dependency. \
-dev-requirements includes [mypy](https://github.com/python/mypy), [black](https://github.com/psf/black), [isort](https://github.com/PyCQA/isort), [flake8](https://github.com/PyCQA/flake8), and [pre-commit](https://github.com/pre-commit/pre-commit) (more on these tools in later chapters).
-
-All done, your Python 3.11+ environment should now be able to run `bitfinex-api-py`'s source code.
 
 ### Set up the pre-commit hooks (optional)
 
@@ -347,7 +344,7 @@ This repository includes a pre-commit configuration file that defines the follow
 
 To set up pre-commit use:
 ```console
-python3 -m pre-commit install
+uv run --locked pre-commit install
 ```
 
 These will ensure that isort, black and flake8 are run on each git commit.
@@ -358,7 +355,7 @@ These will ensure that isort, black and flake8 are run on each git commit.
 
 You can also manually trigger the execution of all hooks with:
 ```console
-python3 -m pre-commit run --all-files
+uv run --locked pre-commit run --all-files
 ```
 
 ## Before opening a PR

@@ -19,17 +19,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    steps: 
+    steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Set up Python 3.11
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
         with:
+          version: '0.13.12'
           python-version: '3.11'
-      - name: Install bitfinex-api-py's dependencies
-        run: python -m pip install -r dev-requirements.txt
+      - name: Install development dependencies
+        run: uv sync --locked
       - name: Run pre-commit hooks (see .pre-commit-config.yaml)
-        uses: pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd # v3.0.1
+        run: uv run --locked pre-commit run --all-files
       - name: Run mypy to ensure correct type hinting
-        run: python -m mypy bfxapi
+        run: uv run --locked mypy bfxapi
+      - name: Build wheel from source distribution
+        run: uv build
