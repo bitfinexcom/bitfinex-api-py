@@ -1,1 +1,3 @@
-__version__ = "3.0.5"
+from importlib.metadata import version
+
+__version__ = version("bitfinex-api-py")
