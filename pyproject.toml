@@ -52,6 +52,3 @@ dev = [
 [tool.uv.build-backend]
 module-name = "bfxapi"
 module-root = ""
-
-[tool.black]
-target-version = ["py311", "py312"]
