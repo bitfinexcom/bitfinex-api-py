@@ -37,9 +37,6 @@ Source = "https://github.com/bitfinexcom/bitfinex-api-py"
 
 [dependency-groups]
 dev = [
-    "pyee==11.1.0",
-    "websockets==12.0",
-    "requests==2.33.0",
     "mypy==1.11.0",
     "bitfinex-api-py[typing]",
     "isort==5.13.2",
